@@ -1,0 +1,350 @@
+<!--<router-outlet></router-outlet>-->
+<div class="flex h-screen">
+  <div class="w-[60px] min-h-screen bg-gray-100 border-r border-gray-200 flex flex-col items-center">
+  <!-- Logo -->
+    <div class="my-4 w-9 h-9 rounded-lg bg-gray-200 flex items-center justify-center text-gray-500 font-bold">
+      <p-avatar image="icon-logokey-cu.png"  shape="circle" />
+    </div>
+    <div class="w-2/3 h-px bg-gray-200 my-3"></div>
+  <!-- Menu -->
+    <div class="flex flex-col gap-4">
+      <a class="bg-blue-100 text-blue-600 w-9 h-9 rounded-lg flex items-center justify-center" (click)="showDialog()">
+        <p-button class="botonv2" pTooltip="Borrar" icon="pi pi-address-book" [text]="true" severity="secondary" />
+      </a>
+
+      <a class="bg-blue-100 text-blue-600 w-9 h-9 rounded-lg flex items-center justify-center" (click)="tablaprecios()">
+        <p-button class="botonv2" pTooltip="Borrar" icon="pi pi-chart-line" [text]="true" severity="secondary" />
+      </a>
+
+      <!--<a class="bg-blue-100 text-blue-600 w-9 h-9 rounded-lg flex items-center justify-center">
+        <p-button class="botonv2" pTooltip="Borrar" icon="pi pi-address-book" [text]="true" severity="secondary" />
+      </a>
+
+      <a class="sidebar-item">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 5h14v14H5z" />
+        </svg>
+      </a>
+
+      <a class="sidebar-item">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 12a4 4 0 100-8 4 4 0 000 8z" />
+        </svg>
+      </a>-->
+    </div>
+    <!-- Spacer -->
+    <div class="flex-1"></div>
+
+    <div class="sidebar-divider"></div>
+      <!-- Logout -->
+      <a class="mb-4">
+        <p-button class="botonv2" pTooltip="Borrar" icon="pi pi-trash" [text]="true" severity="danger" />
+      </a>
+  </div>
+  <button p-button  icon="pi pi-chevron-left" (click)="mostrarArbol = !mostrarArbol" >
+    <i class="pi"  [ngClass]="mostrarArbol ? 'pi-angle-left' : 'pi-angle-right'"></i>
+  </button>
+
+  <div class="flex-1 flex flex-col overflow-hidden">
+
+    <!-- BUSCADOR ARRIBA -->
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-3 shrink-0">
+      <p-floatlabel class="fecha">
+        <input type="date" class="w-[140px]" [(ngModel)]="filtroTiempoRuta" />
+      </p-floatlabel>
+    
+      <p-floatlabel class="ruta">
+        <input type="text" class="w-[180px]" pInputText [(ngModel)]="RutaM" />
+        <label>Ruta</label>
+      </p-floatlabel>
+    
+      <p-button
+        icon="pi pi-search"
+        severity="secondary"
+        (onClick)="buscarRuta()"
+        pTooltip="Buscar ruta">
+      </p-button>
+    </div>
+  <div class="flex flex-1 min-h-0 overflow-hidden">
+    <!-- ÁRBOL (aparece al buscar) -->
+    <div *ngIf="mostrarArbol" class="w-[240px] min-w-[200px] max-w-[280px]
+         flex flex-col shrink-0
+         border-r border-gray-200
+         min-h-0 overflow-hidden">
+      <div class="flex-1 min-h-0 overflow-auto">
+        <p-tree 
+            class="flex-1 min-h-0"
+    [value]="files"
+    selectionMode="single"
+    [(selection)]="selectedNode"
+    (onNodeSelect)="onNodeSelect($event)"
+    [virtualScroll]="true"
+    [virtualScrollItemSize]="34">
+            <ng-template let-node pTemplate="default">
+                <div class="flex items-center gap-1 text-sm">
+        <span class="truncate">{{ node.label }}</span>
+
+        <p-button
+          *ngIf="node.data?.tieneImagen"
+          pTooltip="Ver Imagen"
+          tooltipPosition="bottom"
+          icon="pi pi-image"
+          (onClick)="OpoUpImagen(node)"
+          class="p-button-text p-button-sm"/>
+      </div>
+            </ng-template>
+        </p-tree>
+      </div>
+    </div>
+
+    <!-- TABLA -->
+      <div class="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
+        <p-table
+          [value]="customers"
+          [scrollable]="true"
+          scrollHeight="flex"
+          [paginator]="true"
+          [rows]="5"
+          [rowsPerPageOptions]="[5,10,15,20]"
+          styleClass="tabla-compacta"
+          class="tabla-fija">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>N°</th>
+              <th>Item</th>
+              <th>Descripción</th>
+              <th>Precio</th>
+              <th>Unidad</th>
+              <th>Cant Desp</th>
+              <th>Cant Cto</th>
+              <th>Entrega</th>
+              <th>Sobrante</th>
+              <th>Devolución</th>
+              <th>Motivo</th>
+            </tr>
+          </ng-template>
+
+      <!-- BODY -->
+          <ng-template pTemplate="body" let-row let-i="rowIndex">
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ row.item }}</td>
+              <td class="text-left min-w-[260px] whitespace-normal">{{ row.descripcion }}</td>
+              <td class="font-semibold">{{ row.precio | number:'1.0-0' }}</td>
+              <td>{{ row.unidad }}</td>
+              <td>{{ row.cantDesp }}</td>
+              <td>{{ row.cantCto }}</td>
+              <td><input type="number" class="w-[60px] h-[26px] text-[11px] px-1 text-center border border-gray-300 rounded" [(ngModel)]="row.entrega"></td>
+              <td><input type="number" class="w-[60px] h-[26px] text-[11px] px-1 text-center border border-gray-300 rounded" [(ngModel)]="row.sobrante"></td>
+              <td><input type="number" class="w-[60px] h-[26px] text-[11px] px-1 text-center border border-gray-300 rounded" [(ngModel)]="row.devolucion"></td>
+              <td>
+                <p-select
+                  class="motivo-select"
+                  [options]="tipoMotivo"
+                  optionLabel="nombre"
+                  optionValue="codigo"
+                  appendTo="body"
+                  [filter]="true">
+                </p-select>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+    <!-- HEADER -->
+  </div>
+
+  <p-dialog header="Resúmenes Totales" dismissableMask="true" [modal]="true" [(visible)]="TablaResumenes" [contentStyle]="{'overflow': 'hidden'}" [style]="{width: '80vw', maxWidth: '1200px', height: 'auto', maxHeight: '90vh'}"><!-- [maximizable]="true"-->
+        <ng-template pTemplate="content">
+            <!--<div class="table-responsive-wrapper">-->
+                <p-table class="tabla-resumen" [value]="ResumentotalVal" showGridlines [tableStyle]="{ 'width': '100%', 'min-width': '60rem' }">
+                    <ng-template pTemplate="header">
+                        <tr class="table-header"><th></th><th>SUB-TOTAL</th><th>TOTAL EXENTO</th><th>ILA 27</th><th>ILA 24</th><th>ILA 25</th><th>ILA 26</th><th>ILA 271</th><th>TOTAL NETO</th><th>I.V.A</th><th>TOTAL</th></tr>
+                    </ng-template>
+                    <ng-template pTemplate="body">
+                        <tr class="table-body">
+                            <td>Facturado</td>
+                            <td>{{ SubtotalFactura | number:'1.0-0' }}</td><td></td>
+                            <td>{{ ILA27seleccionado | number:'1.0-0' }}</td><td>{{ ILA24seleccionado | number:'1.0-0'}}</td>
+                            <td>{{ ILA25seleccionado | number:'1.0-0'}}</td><td>{{ ILA26seleccionado | number:'1.0-0'}}</td>
+                            <td>{{ ILA271seleccionado | number:'1.0-0'}}</td><td></td>
+                            <td>{{ ivvaFactura | number:'1.0-0'}}</td>
+                            <td>{{ totalFacturaIva | number:'1.0-0'}}</td>
+                        </tr>
+                        <tr class="table-body">
+                            <td>Entregado</td>
+                            <td>{{ NetoEntregaeSubtotal | number:'1.0-0'}}</td><td></td>
+                            <td>{{ ILA27entregado | number:'1.0-0' }}</td><td>{{ ILA24entregado | number:'1.0-0' }}</td>
+                            <td>{{ ILA25entregado | number:'1.0-0' }}</td><td>{{ ILA26entregado | number:'1.0-0' }}</td>
+                            <td>{{ ILA271entregado | number:'1.0-0' }}</td><td></td>
+                            <td>{{ ivvaEntrega | number:'1.0-0'}}</td>
+                            <td>{{ totalEntregaNetoIva | number:'1.0-0'}}</td>
+                        </tr>
+                        <tr class="table-body">
+                            <td>Devolucion</td>
+                            <td>{{ DevolucionNeto | number:'1.0-0'}}</td><td></td>
+                            <td>{{ ILA27devolucion | number:'1.0-0'}}</td><td>{{ ILA24devolucion | number:'1.0-0'}}</td>
+                            <td>{{ ILA25devolucion | number:'1.0-0'}}</td><td>{{ ILA26devolucion | number:'1.0-0'}}</td>
+                            <td>{{ ILA271devolucion | number:'1.0-0'}}</td><td></td>
+                            <td>{{ ivvaDevolucion | number:'1.0-0'}}</td>
+                            <td>{{ totalDevoNeto | number:'1.0-0'}}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            <!--</div>-->
+        </ng-template>
+    </p-dialog>
+
+  
+  <p-dialog header="Informacion Adicional" [modal]="true" dismissableMask="true" [(visible)]="informacionAD" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+    <h3>Personal</h3>
+    <div class="flex items-center gap-6 p-4 rounded-xl bg-blue-50 border border-blue-200 mb-5" style="display: flex;">
+      <div class="vehiculo-item">
+        <p-select
+          class="motivo-select"
+          [options]="tipoMotivo"
+          optionLabel="nombre"
+          optionValue="codigo"
+          appendTo="body"
+          [filter]="true">
+        </p-select>
+      </div>
+      <div class="flex items-center gap-2 mt-5">
+        <p-checkbox inputId="blockAssignment" binary="true"/>
+        <label for="blockAssignment">Bloquear</label>
+      </div>
+    </div> 
+    
+    <div class="flex flex-wrap gap-4">
+      <!-- CHOFER -->
+      <div class="flex-1 min-w-[180px] p-4 rounded-2xl flex flex-col gap-1">
+        <div class="bg-purple-50 border border-purple-200 text-purple-600">
+          <i class="pi pi-user"></i>
+          <span>Chofer</span>
+        </div>
+      
+        <label>Nombre</label>
+        <p-select
+          [options]="listaChoferes"
+          optionLabel="nombre"
+          optionValue="id"
+          placeholder="Seleccionar chofer"
+          class="personal-select"
+          appendTo="body">
+        </p-select>
+      
+        <label>Número</label>
+        <input pInputText value="CHF-001" />
+      </div>
+
+      <!-- AYUDANTE 1 -->
+      <div class="bg-emerald-50 border border-emerald-200 text-emerald-700">
+        <div class="personal-header">
+          <i class="pi pi-user"></i>
+          <span>Ayudante 1</span>
+        </div>
+      
+        <label>Nombre</label>
+        <p-select
+          [options]="listaAyudantes"
+          optionLabel="nombre"
+          optionValue="id"
+          placeholder="Seleccionar ayudante"
+          class="personal-select"
+          appendTo="body">
+        </p-select>
+      
+        <label>Número</label>
+        <input pInputText value="AYD-001" />
+      </div>
+
+      <!-- AYUDANTE 2 -->
+      <div class="bg-emerald-50 border border-emerald-200 text-emerald-700">
+        <div class="personal-header">
+          <i class="pi pi-user"></i>
+          <span>Ayudante 2</span>
+        </div>
+      
+        <label>Nombre</label>
+        <p-select
+          [options]="listaAyudantes"
+          optionLabel="nombre"
+          optionValue="id"
+          placeholder="Seleccionar ayudante"
+          class="personal-select"
+          appendTo="body">
+        </p-select>
+      
+        <label>Número</label>
+        <input pInputText value="AYD-002" />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4">
+
+  <!-- DOCUMENTOS -->
+      <div class="bg-yellow-50 border border-yellow-300 rounded-xl p-4 flex flex-col gap-3">
+        <span class="grid grid-cols-3 gap-3">Documentos</span>
+      
+        <div class="doc-grid">
+          <p-floatlabel variant="on">
+            <input pInputText />
+            <label>Orden</label>
+          </p-floatlabel>
+        
+          <p-floatlabel variant="on">
+            <input pInputText />
+            <label>Guía</label>
+          </p-floatlabel>
+        
+          <p-floatlabel variant="on">
+            <input pInputText />
+            <label>Factura</label>
+          </p-floatlabel>
+        </div>
+      
+        <p-floatlabel variant="on">
+          <input pInputText />
+          <label>Liquidado Por</label>
+        </p-floatlabel>
+      </div>
+    
+      <!-- ENTREGA + RENDICIÓN -->
+      <div class="grid grid-cols-2 gap-4">
+      
+        <!-- ENTREGA -->
+        <div class="bg-sky-50 border border-sky-300 rounded-xl p-4">
+          <span class="card-title">
+            <i class="pi pi-calendar"></i> Entrega
+          </span>
+        
+          <p-floatlabel variant="on">
+            <input pInputText type="date"/>
+          </p-floatlabel>
+        
+          <p-floatlabel variant="on">
+            <input pInputText type="time"/>
+          </p-floatlabel>
+        </div>
+      
+        <!-- RENDICIÓN -->
+        <div class="bg-rose-50 border border-rose-300 rounded-xl p-4">
+          <span class="card-title">
+            <i class="pi pi-hashtag"></i> Rendición
+          </span>
+        
+          <p-floatlabel variant="on">
+            <input pInputText />
+            <label>Número</label>
+          </p-floatlabel>
+        
+          <p-floatlabel variant="on">
+            <input pInputText />
+            <label>Transportista</label>
+          </p-floatlabel>
+        </div>
+      
+      </div>
+    </div>                       
+  </p-dialog>          

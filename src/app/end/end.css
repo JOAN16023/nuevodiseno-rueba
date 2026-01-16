@@ -1,0 +1,549 @@
+/*.contenedor-tabla {
+  display: flex;
+  justify-content: flex-end;  mueve a la derecha 
+  width: 100%;
+  padding-right: 1rem;
+}
+
+.tabla-chica {
+  width: 60%;        /* tamaño más chico 
+  min-width: 600px;  /* evita que se rompa 
+}
+.tabla-chica {
+  width: 900px;
+  font-size: 12px;
+}
+th{
+    font-size: 0.8rem;
+}
+
+/*SLIDER MENU LATERAL IZQUIERDO
+.sidebar {
+  width: 60px;
+  min-height: 100vh;
+  background: #f5f5f5;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar-logo {
+  margin: 16px 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #6b7280;
+}
+
+.sidebar-divider {
+  width: 70%;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 12px 0;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* espacio ENTRE iconos 
+}
+
+.sidebar {
+  /*position: fixed;     /* CLAVE 
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 100dvh;      /* viewport dinámico (mobile OK) 
+  background: #f5f5f5;
+  border-right: 1px solid #e5e7eb;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo 
+.sidebar-logo {
+  margin: 16px 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #6b7280;
+}
+
+/* Separadores 
+.sidebar-divider {
+  width: 70%;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 12px 0;
+}
+
+/* Menú 
+/*.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;        /* si la pantalla es chica, scroll 
+}
+
+
+/* Items 
+.sidebar-item {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.sidebar-item.active {
+  background: #e8f1ff;
+  color: #2563eb;
+}
+
+/* Espaciador 
+.sidebar-spacer {
+  flex: 1;                 /* empuja logout abajo 
+}
+/*FIN SLIDER MENU LATERAL IZQUIERDO
+
+/* RESPONSIVE PANTALLA GENERAL  
+.logout {
+  margin-bottom: 16px;
+}
+
+.layout {
+  display: flex;
+}
+
+.main-content {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.cards-container {
+  flex: 1;
+  padding: 0.5rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;            /* permite apilar 
+  margin-bottom: 1rem;
+}
+.card-full {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.filtro-ruta-fecha {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tabla-container {
+  width: 100%;
+  overflow-x: auto;      /* CLAVE 
+}
+
+:host ::ng-deep .p-table {
+  min-width: 900px;      /*evita que se rompa 
+}
+.filtro-ruta-fecha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+/* fecha chica 
+.filtro-ruta-fecha .fecha input {
+  width: 140px;
+}
+
+/* ruta angosta 
+.filtro-ruta-fecha .ruta input {
+  width: 180px;
+}
+.tree-container {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* PrimeNG Tree full height 
+.tree-container ::ng-deep .p-tree {
+  height: 100%;
+  overflow: auto;
+}
+
+/*FIN RESPONSIVE PANTALLA GENERAL  
+/*TABLA 
+/* CONTENEDOR 
+.tabla-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* TABLA GENERAL 
+:host ::ng-deep .tabla-fija {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+:host ::ng-deep .p-datatable-wrapper {
+  flex: 1;
+}
+/* HEADER 
+:host ::ng-deep .tabla-fija thead th {
+  background: #f0f7ff;
+  color: #1e3a8a;
+  font-weight: 600;
+  padding: 6px 8px;
+  text-align: center;
+  border-bottom: 1px solid #dbeafe;
+}
+/*tabla y input y select diseño 
+:host ::ng-deep .fila-compacta td {
+  font-size: 11px;
+  padding: 4px 6px;
+}
+.input-tabla {
+  width: 60px;
+  height: 26px;
+  font-size: 11px;
+  padding: 2px 4px;
+  text-align: center;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+/* FILAS 
+:host ::ng-deep .tabla-fija tbody td {
+  padding: 6px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* FILAS ALTERNADAS 
+:host ::ng-deep .tabla-fija tbody tr:nth-child(even) {
+  background: #f8fbff;
+}
+:host ::ng-deep .motivo-select {
+  width: 100%;
+  min-width: 0;
+  font-size: 11px;
+}
+
+:host ::ng-deep .motivo-select .p-select-label {
+  padding: 2px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:host ::ng-deep td {
+  position: relative;
+}
+:host ::ng-deep .motivo-select .p-select-trigger {
+  width: 24px;
+}
+/*FIN tabla y input y select diseño 
+
+/* DESCRIPCIÓN MÁS ANCHA 
+.descripcion {
+  text-align: left;
+  min-width: 260px;
+  white-space: normal;
+}
+
+/* PRECIO 
+.precio {
+  font-weight: 600;
+}
+
+/* SELECT MOTIVO 
+:host ::ng-deep .motivo-select {
+  width: 130px;
+  font-size: 11px;
+}
+
+/* PAGINADOR 
+:host ::ng-deep .p-paginator {
+  font-size: 12px;
+}
+
+.tabla-layout {
+  flex: 1;                 /* ocupa todo el alto restante 
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.buscador-tabla {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;          /* NO se achica 
+
+}
+.contenido-tabla {
+  flex: 1;                 /* TODO el alto disponible 
+  display: flex;
+  min-height: 0;  /* ajusta si es necesario 
+}
+.tree-panel {
+  width: 280px;
+  min-width: 260px;
+  height: 100%;
+  overflow: auto;
+}
+.tabla-panel {
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.tree-panel ::ng-deep .p-tree {
+  height: 100%;
+}
+/*FIN TABLA
+/*POP UP de PERSONAL Y INFO ADICIONAL
+/* ================= VEHÍCULO ================= 
+.vehiculo-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #e9f4ff;
+  border: 1px solid #cfe4ff;
+  margin-bottom: 1.25rem;
+}
+
+.vehiculo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vehiculo-label {
+  font-size: 12px;
+  color: #1e3a8a;
+  font-weight: 500;
+}
+
+:host ::ng-deep .vehiculo-select {
+  width: 220px;
+}
+
+.vehiculo-item.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+}
+
+.vehiculo-item.checkbox label {
+  font-size: 13px;
+}
+
+/* ================= PERSONAL ================= 
+.personal-container {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.personal-card {
+  flex: 1;
+  min-width: 180px;
+  padding: 1rem;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.personal-card label {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.personal-card input {
+  height: 32px;
+  font-size: 12px;
+}
+
+/* HEADER 
+.personal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* COLORES 
+.personal-card.chofer {
+  background: #f6e9ff;
+  border: 1px solid #e3c9ff;
+  color: #7c3aed;
+}
+
+.personal-card.ayudante1 {
+  background: #eafff3;
+  border: 1px solid #b7f5d8;
+  color: #047857;
+}
+
+.personal-card.ayudante2 {
+  background: #fff2e5;
+  border: 1px solid #ffd8b5;
+  color: #c2410c;
+}
+.doc-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* DOCUMENTOS 
+.documentos {
+  background: #fff8d9;
+  border: 1px solid #ffd966;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+/* ENTREGA + RENDICIÓN 
+.bottom-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ENTREGA 
+.entrega {
+  background: #e6fbff;
+  border: 1px solid #8be3ff;
+}
+
+/* RENDICIÓN 
+.rendicion {
+  background: #ffe9ec;
+  border: 1px solid #ff9aa7;
+}
+
+/* INPUTS 
+:host ::ng-deep .p-inputtext {
+  height: 32px;
+  font-size: 12px;
+}
+
+/*FIN POP UP de PERSONAL Y INFO ADICIONAL*/
+
+:host ::ng-deep .p-datatable {
+  font-size: 12px;
+}
+
+/* Wrapper flexible para scroll */
+:host ::ng-deep .p-datatable-wrapper {
+  flex: 1;
+}
+
+/* Header */
+:host ::ng-deep .p-datatable thead th {
+  background-color: #f0f7ff;
+  color: #1e3a8a;
+  font-weight: 600;
+  padding: 6px 8px;
+  text-align: center;
+  border-bottom: 1px solid #dbeafe;
+}
+
+/* Body */
+:host ::ng-deep .p-datatable tbody td {
+  padding: 6px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Filas alternadas */
+:host ::ng-deep .p-datatable tbody tr:nth-child(even) {
+  background-color: #f8fbff;
+}
+:host ::ng-deep .p-inputtext {
+  height: 32px;
+  font-size: 12px;
+  padding: 4px 6px;
+}
+:host ::ng-deep .p-select {
+  font-size: 11px;
+  min-width: 0;
+}
+
+/* Label interno */
+:host ::ng-deep .p-select-label {
+  padding: 2px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Flecha */
+:host ::ng-deep .p-select-trigger {
+  width: 24px;
+}
+:host ::ng-deep .p-paginator {
+  font-size: 12px;
+}
+:host ::ng-deep .p-tree {
+  height: 100%;
+}
+
+:host ::ng-deep .p-tree-wrapper {
+  height: 100%;
+  overflow: auto;
+}
+:host ::ng-deep .p-tree {
+  font-size: 10px;
+}

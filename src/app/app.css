@@ -1,0 +1,67 @@
+/*:host ::ng-deep .p-datatable {
+  font-size: 12px;
+}
+
+/* Wrapper flexible para scroll 
+:host ::ng-deep .p-datatable-wrapper {
+  flex: 1;
+}
+
+/* Header 
+:host ::ng-deep .p-datatable thead th {
+  background-color: #f0f7ff;
+  color: #1e3a8a;
+  font-weight: 600;
+  padding: 6px 8px;
+  text-align: center;
+  border-bottom: 1px solid #dbeafe;
+}
+
+/* Body 
+:host ::ng-deep .p-datatable tbody td {
+  padding: 6px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Filas alternadas 
+:host ::ng-deep .p-datatable tbody tr:nth-child(even) {
+  background-color: #f8fbff;
+}
+:host ::ng-deep .p-inputtext {
+  height: 32px;
+  font-size: 12px;
+  padding: 4px 6px;
+}
+:host ::ng-deep .p-select {
+  font-size: 11px;
+  min-width: 0;
+}
+
+/* Label interno 
+:host ::ng-deep .p-select-label {
+  padding: 2px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Flecha 
+:host ::ng-deep .p-select-trigger {
+  width: 24px;
+}
+:host ::ng-deep .p-paginator {
+  font-size: 12px;
+}
+:host ::ng-deep .p-tree {
+  height: 100%;
+}
+
+:host ::ng-deep .p-tree-wrapper {
+  height: 100%;
+  overflow: auto;
+}
+:host ::ng-deep .p-tree {
+  font-size: 10px;
+}
+*/
